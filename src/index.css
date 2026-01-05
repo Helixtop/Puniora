@@ -1,9 +1,9 @@
+/* Puniora Luxury Perfume Brand Design System */
+@import url("https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;500;600;700&display=swap");
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
-
-/* Puniora Luxury Perfume Brand Design System */
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;500;600;700&display=swap');
 
 @layer base {
   :root {
@@ -123,22 +123,22 @@
 
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Lato', sans-serif;
+    font-family: "Lato", sans-serif;
   }
 
   h1, h2, h3, h4, h5, h6 {
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
     @apply tracking-tight;
   }
 }
 
 @layer components {
   .font-heading {
-    font-family: 'Playfair Display', serif;
+    font-family: "Playfair Display", serif;
   }
 
   .font-body {
-    font-family: 'Lato', sans-serif;
+    font-family: "Lato", sans-serif;
   }
 
   .text-gold {
@@ -154,7 +154,12 @@
   }
 
   .gold-gradient {
-    background: linear-gradient(135deg, hsl(43, 68%, 52%) 0%, hsl(43, 60%, 65%) 50%, hsl(43, 68%, 52%) 100%);
+    background: linear-gradient(
+      135deg,
+      hsl(43, 68%, 52%) 0%,
+      hsl(43, 60%, 65%) 50%,
+      hsl(43, 68%, 52%) 100%
+    );
   }
 
   .text-charcoal {
@@ -162,15 +167,24 @@
   }
 
   .luxury-shadow {
-    box-shadow: 0 4px 20px -2px hsla(0, 0%, 0%, 0.08), 0 2px 8px -2px hsla(0, 0%, 0%, 0.04);
+    box-shadow:
+      0 4px 20px -2px hsla(0, 0%, 0%, 0.08),
+      0 2px 8px -2px hsla(0, 0%, 0%, 0.04);
   }
 
   .luxury-shadow-lg {
-    box-shadow: 0 10px 40px -4px hsla(0, 0%, 0%, 0.12), 0 4px 16px -4px hsla(0, 0%, 0%, 0.06);
+    box-shadow:
+      0 10px 40px -4px hsla(0, 0%, 0%, 0.12),
+      0 4px 16px -4px hsla(0, 0%, 0%, 0.06);
   }
 
   .gold-text-gradient {
-    background: linear-gradient(135deg, hsl(43, 68%, 45%) 0%, hsl(43, 70%, 60%) 50%, hsl(43, 68%, 45%) 100%);
+    background: linear-gradient(
+      135deg,
+      hsl(43, 68%, 45%) 0%,
+      hsl(43, 70%, 60%) 50%,
+      hsl(43, 68%, 45%) 100%
+    );
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
     background-clip: text;
