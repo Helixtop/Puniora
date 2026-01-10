@@ -70,26 +70,10 @@ const AdminLayout = ({ children }: AdminLayoutProps) => {
         <SidebarContent />
       </aside>
 
-      {/* Mobile Header & Sidebar */}
-      <div className="md:hidden fixed top-0 left-0 right-0 z-20 flex items-center justify-between p-4 bg-background/80 backdrop-blur-md border-b border-border">
-         <div className="flex items-center gap-2">
-            <span className="text-lg font-heading tracking-widest text-gold uppercase">Puniora</span>
-            <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground border-l border-border pl-2 ml-2">Admin</span>
-         </div>
-         <Sheet>
-            <SheetTrigger asChild>
-               <Button variant="ghost" size="icon" className="-mr-2">
-                  <Menu className="h-5 w-5" />
-               </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="p-0 w-64 border-r border-border bg-background">
-               <SidebarContent />
-            </SheetContent>
-         </Sheet>
-      </div>
+
 
       {/* Main Content */}
-      <main className="flex-1 md:ml-64 min-h-screen overflow-y-auto pt-16 md:pt-0">
+      <main className="flex-1 md:ml-64 min-h-screen overflow-y-auto">
         {children}
       </main>
     </div>
