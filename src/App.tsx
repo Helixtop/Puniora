@@ -7,6 +7,7 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { CartProvider } from "@/context/CartContext";
 import Index from "@/pages/Index";
 import Admin from "@/pages/Admin";
+import InvoicePage from "@/pages/admin/InvoicePage";
 import AdminLogin from "@/pages/AdminLogin";
 import ProductDetails from "@/pages/ProductDetails";
 import Checkout from "@/pages/Checkout";
@@ -43,6 +44,14 @@ const App = () => (
               element={
                 <ProtectedRoute>
                   <Admin />
+                </ProtectedRoute>
+              } 
+            />
+            <Route 
+              path="/admin/invoice/:orderId" 
+              element={
+                <ProtectedRoute>
+                  <InvoicePage />
                 </ProtectedRoute>
               } 
             />

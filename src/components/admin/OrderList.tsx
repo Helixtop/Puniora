@@ -10,7 +10,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { Badge } from "@/components/ui/badge";
-import { Loader2, Eye, MapPin, Phone, User, Package, Trash2 } from "lucide-react";
+import { Loader2, Eye, MapPin, Phone, User, Package, Trash2, Printer } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -138,10 +138,18 @@ const OrderList = ({ orders, loading, onRefresh }: OrderListProps) => {
                       <DialogHeader className="p-8 pb-4 border-b border-border/10">
                         <DialogTitle className="font-heading text-3xl">Order Details</DialogTitle>
                       </DialogHeader>
-                      
                       <div className="flex-1 overflow-y-auto p-8 pt-4 custom-scrollbar">
                         <div className="grid md:grid-cols-3 gap-10">
                           <div className="md:col-span-2 space-y-8">
+                             <div className="flex justify-end">
+                                <Button 
+                                  variant="outline" 
+                                  className="gap-2 border-gold/20 text-gold hover:bg-gold hover:text-white"
+                                  onClick={() => window.open(`/admin/invoice/${order.id}`, '_blank')}
+                                >
+                                  <Printer className="h-4 w-4" /> Print / Download Invoice
+                                </Button>
+                             </div>
                              <div className="grid md:grid-cols-2 gap-8">
                                 <section className="space-y-3">
                                   <h4 className="text-[10px] uppercase tracking-widest font-bold text-muted-foreground flex items-center gap-2">
