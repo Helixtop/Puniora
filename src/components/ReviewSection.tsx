@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Star, StarOff, ImagePlus, X, Loader2, Trash2 } from "lucide-react";
+import { Star, StarOff, ImagePlus, X, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -24,8 +24,6 @@ const ReviewSection = ({ productId }: ReviewSectionProps) => {
   const [imageFiles, setImageFiles] = useState<File[]>([]);
   const [imagePreviews, setImagePreviews] = useState<string[]>([]);
   
-  const isAdmin = localStorage.getItem("isAdminAuthenticated") === "true";
-
   useEffect(() => {
     fetchReviews();
   }, [productId]);
@@ -100,18 +98,6 @@ const ReviewSection = ({ productId }: ReviewSectionProps) => {
       toast.error("Failed to submit review");
     } finally {
       setSubmitting(false);
-    }
-  };
-
-  const handleDeleteReview = async (reviewId: string) => {
-    if (!confirm("Are you sure you want to delete this review?")) return;
-    try {
-      await reviewService.deleteReview(reviewId);
-      toast.success("Review deleted");
-      fetchReviews();
-    } catch (error) {
-      console.error("Failed to delete review:", error);
-      toast.error("Failed to delete review");
     }
   };
 
@@ -259,15 +245,6 @@ const ReviewSection = ({ productId }: ReviewSectionProps) => {
                             year: 'numeric'
                          })}
                        </span>
-                       {isAdmin && (
-                         <button 
-                           onClick={() => handleDeleteReview(review.id)}
-                           className="text-destructive opacity-0 group-hover:opacity-100 transition-opacity p-1 hover:bg-destructive/10 rounded-full"
-                           title="Delete review"
-                         >
-                           <Trash2 className="h-4 w-4" />
-                         </button>
-                       )}
                     </div>
                   </div>
                   <p className="text-muted-foreground leading-relaxed mb-4">
