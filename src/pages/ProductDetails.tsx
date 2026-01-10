@@ -256,11 +256,11 @@ const ProductDetails = () => {
                 </div>
                 
                 {/* Share Button */}
-                 <div className="flex justify-start">
+                 <div className="flex justify-start pt-2">
                     <Button 
-                       variant="ghost" 
+                       variant="outline" 
                        size="sm" 
-                       className="text-muted-foreground hover:text-gold gap-2"
+                       className="rounded-full border-gold/20 hover:border-gold/60 text-muted-foreground hover:text-gold hover:bg-gold/5 transition-all duration-500 gap-2 px-6 h-9 tracking-wider text-[10px] font-bold uppercase shadow-sm"
                        onClick={() => {
                           if (navigator.share) {
                              navigator.share({
@@ -274,7 +274,7 @@ const ProductDetails = () => {
                           }
                        }}
                     >
-                       <Share2 className="h-4 w-4" /> Share this fragrance
+                       <Share2 className="h-3 w-3" /> Share this fragrance
                     </Button>
                  </div>
 
