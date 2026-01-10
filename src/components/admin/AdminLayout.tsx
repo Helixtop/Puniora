@@ -1,0 +1,73 @@
+import { ReactNode } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { LayoutDashboard, Package, ShoppingCart, LogOut, Home } from "lucide-react";
+import { cn } from "@/lib/utils";
+
+interface AdminLayoutProps {
+  children: ReactNode;
+}
+
+const AdminLayout = ({ children }: AdminLayoutProps) => {
+  const location = useLocation();
+
+  const navItems = [
+    { icon: LayoutDashboard, label: "Dashboard", href: "/admin" },
+    { icon: Package, label: "Products", href: "/admin" }, // Both point to /admin for now
+    { icon: ShoppingCart, label: "Orders", href: "/admin" },
+  ];
+
+  return (
+    <div className="flex min-h-screen bg-background text-foreground">
+      {/* Sidebar */}
+      <aside className="w-64 border-r border-border flex flex-col fixed inset-y-0">
+        <div className="p-6 border-b border-border">
+          <Link to="/" className="flex items-center gap-2">
+            <span className="text-xl font-heading tracking-widest text-gold uppercase">Puniora</span>
+          </Link>
+          <span className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground block mt-1">Admin Panel</span>
+        </div>
+
+        <nav className="flex-1 p-4 space-y-2">
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              to={item.href}
+              className={cn(
+                "flex items-center gap-3 px-4 py-2 rounded-sm transition-colors",
+                location.pathname === item.href
+                  ? "bg-gold/10 text-gold"
+                  : "hover:bg-accent text-muted-foreground hover:text-foreground"
+              )}
+            >
+              <item.icon className="h-4 w-4" />
+              <span className="text-sm font-medium">{item.label}</span>
+            </Link>
+          ))}
+        </nav>
+
+        <div className="p-4 border-t border-border space-y-2">
+          <Link
+            to="/"
+            className="flex items-center gap-3 px-4 py-2 rounded-sm text-muted-foreground hover:bg-accent hover:text-foreground transition-colors"
+          >
+            <Home className="h-4 w-4" />
+            <span className="text-sm font-medium">Main Site</span>
+          </Link>
+          <button
+            className="flex w-full items-center gap-3 px-4 py-2 rounded-sm text-muted-foreground hover:bg-destructive/10 hover:text-destructive transition-colors"
+          >
+            <LogOut className="h-4 w-4" />
+            <span className="text-sm font-medium">Logout</span>
+          </button>
+        </div>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 ml-64 min-h-screen overflow-y-auto">
+        {children}
+      </main>
+    </div>
+  );
+};
+
+export default AdminLayout;

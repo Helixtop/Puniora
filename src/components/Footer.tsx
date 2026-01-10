@@ -37,10 +37,16 @@ const Footer = () => {
               <a href="#" className="block text-sm text-background/70 hover:text-gold transition-colors">
                 Shipping & Returns
               </a>
-              <a href="#" className="block text-sm text-background/70 hover:text-gold transition-colors">
+              <a href="/shipping-policy" className="block text-sm text-background/70 hover:text-gold transition-colors">
+                Shipping Policy
+              </a>
+              <a href="/refund-policy" className="block text-sm text-background/70 hover:text-gold transition-colors">
+                Refund Policy
+              </a>
+              <a href="/privacy-policy" className="block text-sm text-background/70 hover:text-gold transition-colors">
                 Privacy Policy
               </a>
-              <a href="#" className="block text-sm text-background/70 hover:text-gold transition-colors">
+              <a href="/terms-and-conditions" className="block text-sm text-background/70 hover:text-gold transition-colors">
                 Terms & Conditions
               </a>
             </nav>
@@ -112,7 +118,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-background/50">
           <p>© {currentYear} Puniora. All rights reserved.</p>
-          <p>Designed with passion in Chennai, India</p>
+          <p className="hover:text-gold transition-colors cursor-default">Designed by Helixtop</p>
         </div>
       </div>
     </footer>

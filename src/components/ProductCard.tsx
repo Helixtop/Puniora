@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Product, formatPrice } from "@/lib/products";
 import { useCart } from "@/context/CartContext";
@@ -11,50 +12,80 @@ interface ProductCardProps {
 const ProductCard = ({ product, index }: ProductCardProps) => {
   const { addToCart } = useCart();
 
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToCart(product);
+  };
+
   return (
     <article
-      className="group relative animate-slide-up"
+      className="group relative animate-slide-up bg-white rounded-2xl overflow-hidden transition-all duration-500 hover:shadow-2xl hover:shadow-gold/10 border border-transparent hover:border-gold/20"
       style={{ animationDelay: `${index * 0.1}s` }}
     >
-      {/* Image Container */}
-      <div className="relative aspect-[3/4] bg-secondary overflow-hidden mb-4">
-        <img
-          src={product.image}
-          alt={`${product.name} - ${product.category} Eau de Parfum by Puniora`}
-          className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-        />
-        
-        {/* Quick Add Button */}
-        <div className="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-300 translate-y-4 group-hover:translate-y-0">
-          <Button
-            variant="gold"
-            className="w-full"
-            onClick={() => addToCart(product)}
-          >
-            <Plus className="h-4 w-4 mr-2" />
-            Add to Cart
-          </Button>
+      <Link to={`/product/${product.id}`} className="block h-full">
+        {/* Image Container */}
+        <div className="relative aspect-[4/5] bg-secondary overflow-hidden">
+          <img
+            src={product.images[0]}
+            alt={`${product.name} - ${product.category}`}
+            className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110 group-hover:rotate-1"
+          />
+          
+          {/* Glass Overlay Price (Desktop) */}
+          <div className="absolute top-4 right-4 glass px-3 py-1.5 rounded-full shadow-sm z-10 transition-transform duration-500 group-hover:-translate-y-1">
+             <span className="text-foreground font-bold text-xs uppercase tracking-wider">
+               {formatPrice(product.price)}
+             </span>
+          </div>
+
+          {/* Quick Add Button (Desktop) */}
+          <div className="absolute inset-x-4 bottom-4 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-8 group-hover:translate-y-0 z-20">
+            <Button
+              variant="gold"
+              className="w-full shadow-lg shadow-gold/20 font-heading tracking-widest text-[10px] h-11"
+              onClick={handleAddToCart}
+            >
+              <Plus className="h-4 w-4 mr-2" />
+              ADD TO CART
+            </Button>
+          </div>
+
+          {/* Category Badge */}
+          <div className="absolute top-4 left-4 glass px-3 py-1 shadow-sm rounded-full">
+            <span className="text-[10px] uppercase tracking-[0.3em] font-medium text-gold">
+              {product.category}
+            </span>
+          </div>
         </div>
 
-        {/* Category Badge */}
-        <span className="absolute top-4 left-4 text-[10px] uppercase tracking-[0.2em] bg-background/90 backdrop-blur-sm px-3 py-1.5">
-          {product.category}
-        </span>
-      </div>
-
-      {/* Product Info */}
-      <div className="space-y-2">
-        <div className="flex items-start justify-between gap-4">
-          <h3 className="font-heading text-xl">{product.name}</h3>
-          <span className="text-gold font-semibold whitespace-nowrap">
-            {formatPrice(product.price)}
-          </span>
+        {/* Product Info */}
+        <div className="p-4 md:p-6 space-y-3 bg-white">
+          <div className="space-y-1">
+            <h3 className="font-heading text-xl md:text-2xl text-foreground group-hover:text-gold transition-colors duration-300 line-clamp-1">
+               {product.name}
+            </h3>
+            <p className="text-[10px] md:text-xs text-muted-foreground tracking-widest uppercase line-clamp-1 italic">
+              {product.notes.join(" • ")}
+            </p>
+          </div>
+          
+          {/* Mobile-only layout refinement */}
+          <div className="flex md:hidden items-center justify-between pt-2 border-t border-muted/50 mt-4">
+             <span className="text-gold font-bold text-base">
+               {formatPrice(product.price)}
+             </span>
+             <Button
+                variant="gold"
+                size="icon"
+                className="h-9 w-9 rounded-full shadow-md shadow-gold/20"
+                onClick={handleAddToCart}
+              >
+                <Plus className="h-5 w-5" />
+              </Button>
+          </div>
         </div>
-        
-        <p className="text-sm text-muted-foreground">
-          {product.notes.join(" • ")} | {product.size}
-        </p>
-      </div>
+      </Link>
     </article>
   );
 };

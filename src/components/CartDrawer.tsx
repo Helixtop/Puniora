@@ -1,4 +1,5 @@
 import { X, Minus, Plus, ShoppingBag } from "lucide-react";
+import { Link } from "react-router-dom";
 import {
   Sheet,
   SheetContent,
@@ -52,7 +53,7 @@ const CartDrawer = () => {
                   {/* Product Image */}
                   <div className="w-20 h-24 bg-secondary overflow-hidden flex-shrink-0">
                     <img
-                      src={item.product.image}
+                      src={item.product.images[0]}
                       alt={item.product.name}
                       className="w-full h-full object-cover"
                     />
@@ -118,8 +119,8 @@ const CartDrawer = () => {
               <p className="text-xs text-muted-foreground text-center">
                 Shipping & taxes calculated at checkout
               </p>
-              <Button variant="gold" size="lg" className="w-full">
-                Proceed to Checkout
+              <Button variant="gold" size="lg" className="w-full" asChild onClick={closeCart}>
+                <Link to="/checkout">Proceed to Checkout</Link>
               </Button>
               <Button
                 variant="luxuryOutline"
