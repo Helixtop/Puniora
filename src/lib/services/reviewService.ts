@@ -36,6 +36,7 @@ export const reviewService = {
         .select(`
           *,
           products (
+            id,
             name
           )
         `)

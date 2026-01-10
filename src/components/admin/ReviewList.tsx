@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import { Review, reviewService } from "@/lib/services/reviewService";
 import {
   Table,
@@ -87,7 +88,9 @@ const ReviewList = ({ reviews, loading, onRefresh }: ReviewListProps) => {
                 })}
               </TableCell>
               <TableCell>
-                <span className="font-medium text-sm text-foreground">{review.product_name || "Unknown Product"}</span>
+                <Link to={`/product/${review.product_id}`} className="font-medium text-sm text-foreground hover:text-gold hover:underline transition-colors w-full">
+                  {review.product_name || "Unknown Product"}
+                </Link>
               </TableCell>
               <TableCell>
                 <div className="flex items-center gap-2">

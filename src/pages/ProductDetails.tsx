@@ -17,7 +17,7 @@ import {
   CarouselNext, 
   CarouselPrevious 
 } from "@/components/ui/carousel";
-import { Loader2, ShoppingCart, ArrowLeft, Star, ShieldCheck, Truck, RefreshCw } from "lucide-react";
+import { Loader2, ShoppingCart, ArrowLeft, Star, ShieldCheck, Truck, RefreshCw, Share2 } from "lucide-react";
 import { toast } from "sonner";
 
 const ProductDetails = () => {
@@ -254,6 +254,29 @@ const ProductDetails = () => {
                     </div>
                   </div>
                 </div>
+                
+                {/* Share Button */}
+                 <div className="flex justify-start">
+                    <Button 
+                       variant="ghost" 
+                       size="sm" 
+                       className="text-muted-foreground hover:text-gold gap-2"
+                       onClick={() => {
+                          if (navigator.share) {
+                             navigator.share({
+                                title: product.name,
+                                text: `Check out ${product.name} on Puniora!`,
+                                url: window.location.href,
+                             });
+                          } else {
+                             navigator.clipboard.writeText(window.location.href);
+                             toast.success("Link copied to clipboard!");
+                          }
+                       }}
+                    >
+                       <Share2 className="h-4 w-4" /> Share this fragrance
+                    </Button>
+                 </div>
 
                 {/* Desktop Action Buttons */}
                 <div className="hidden lg:flex flex-col sm:flex-row gap-4 pt-4">
