@@ -18,7 +18,6 @@ const Header = () => {
 
   const navLinks = [
     { label: "Collection", href: "/#collection" },
-    { label: "Track Order", href: "/track" },
     { label: "About", href: "/#about" },
     { label: "Contact", href: "/#contact" },
     { label: "Policies", href: "/privacy-policy" },

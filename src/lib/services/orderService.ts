@@ -15,6 +15,7 @@ export interface OrderItem {
   quantity: number;
   image?: string;
   size?: string;
+  note?: string;
 }
 
 export interface Order {

@@ -22,6 +22,7 @@ export interface Product {
   images: string[];
   variants?: ProductVariant[];
   isGiftSet?: boolean;
+  selectedNote?: string;
 }
 
 // This list is only used for INITIAL SEEDING to the database.

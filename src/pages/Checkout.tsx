@@ -118,7 +118,8 @@ const Checkout = () => {
           price: i.product.price, 
           quantity: i.quantity,
           image: i.product.images[0],
-          size: i.product.size
+          size: i.product.size,
+          note: i.product.selectedNote
         }))
       };
 

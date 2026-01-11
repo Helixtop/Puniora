@@ -233,7 +233,9 @@ const OrderList = ({ orders, loading, onRefresh }: OrderListProps) => {
                                          <div className="flex flex-col">
                                             <span className="font-bold">{item.name}</span>
                                             <span className="text-[10px] text-muted-foreground uppercase tracking-wider">
-                                              {item.size ? `${item.size} • ` : ''}Qty: {item.quantity}
+                                              {item.size ? `${item.size} • ` : ''}
+                                              {item.note ? `Note: ${item.note} • ` : ''}
+                                              Qty: {item.quantity}
                                             </span>
                                          </div>
                                       </div>

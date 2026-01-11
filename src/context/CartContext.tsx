@@ -11,8 +11,8 @@ interface CartContextType {
   items: CartItem[];
   isOpen: boolean;
   addToCart: (product: Product) => void;
-  removeFromCart: (productId: string) => void;
-  updateQuantity: (productId: string, quantity: number) => void;
+  removeFromCart: (product: Product) => void;
+  updateQuantity: (product: Product, quantity: number) => void;
   clearCart: () => void;
   openCart: () => void;
   closeCart: () => void;
@@ -29,10 +29,16 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const addToCart = useCallback((product: Product) => {
     setItems((prev) => {
-      const existingItem = prev.find((item) => item.product.id === product.id);
+      const existingItem = prev.find((item) => 
+        item.product.id === product.id && 
+        item.product.size === product.size &&
+        item.product.selectedNote === product.selectedNote
+      );
       if (existingItem) {
         return prev.map((item) =>
-          item.product.id === product.id
+          item.product.id === product.id && 
+          item.product.size === product.size && 
+          item.product.selectedNote === product.selectedNote
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
@@ -45,18 +51,25 @@ export const CartProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setIsOpen(true);
   }, []);
 
-  const removeFromCart = useCallback((productId: string) => {
-    setItems((prev) => prev.filter((item) => item.product.id !== productId));
+  const removeFromCart = useCallback((product: Product) => {
+    setItems((prev) => prev.filter((item) => 
+      !(item.product.id === product.id && 
+        item.product.size === product.size &&
+        item.product.selectedNote === product.selectedNote)
+    ));
   }, []);
 
-  const updateQuantity = useCallback((productId: string, quantity: number) => {
+  const updateQuantity = useCallback((product: Product, quantity: number) => {
     if (quantity < 1) {
-      removeFromCart(productId);
+      removeFromCart(product);
       return;
     }
     setItems((prev) =>
       prev.map((item) =>
-        item.product.id === productId ? { ...item, quantity } : item
+        item.product.id === product.id && 
+        item.product.size === product.size &&
+        item.product.selectedNote === product.selectedNote
+          ? { ...item, quantity } : item
       )
     );
   }, [removeFromCart]);

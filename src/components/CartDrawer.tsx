@@ -66,7 +66,7 @@ const CartDrawer = () => {
                         {item.product.name}
                       </h4>
                       <button
-                        onClick={() => removeFromCart(item.product.id)}
+                        onClick={() => removeFromCart(item.product)}
                         className="text-muted-foreground hover:text-foreground transition-colors"
                       >
                         <X className="h-4 w-4" />
@@ -80,7 +80,7 @@ const CartDrawer = () => {
                       <div className="flex items-center border border-border">
                         <button
                           onClick={() =>
-                            updateQuantity(item.product.id, item.quantity - 1)
+                            updateQuantity(item.product, item.quantity - 1)
                           }
                           className="p-1.5 hover:bg-secondary transition-colors"
                         >
@@ -91,7 +91,7 @@ const CartDrawer = () => {
                         </span>
                         <button
                           onClick={() =>
-                            updateQuantity(item.product.id, item.quantity + 1)
+                            updateQuantity(item.product, item.quantity + 1)
                           }
                           className="p-1.5 hover:bg-secondary transition-colors"
                         >

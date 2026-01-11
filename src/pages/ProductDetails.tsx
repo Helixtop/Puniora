@@ -30,6 +30,7 @@ const ProductDetails = () => {
   const [selectedSize, setSelectedSize] = useState("");
   const [selectedPrice, setSelectedPrice] = useState(0);
   const [selectedImage, setSelectedImage] = useState("");
+  const [selectedNote, setSelectedNote] = useState("");
   const { addToCart } = useCart();
 
   useEffect(() => {
@@ -44,6 +45,9 @@ const ProductDetails = () => {
           setSelectedSize(data.size);
           setSelectedPrice(data.price);
           setSelectedImage(data.images[0]);
+          if (data.notes && data.notes.length > 0) {
+            setSelectedNote(data.notes[0]);
+          }
           
           // If the base product size matches a variant, load that variant's specific image/price if needed
           // But rely on base values first to respect the "Main" display
@@ -89,6 +93,7 @@ const ProductDetails = () => {
          ...product, 
          price: selectedPrice, 
          size: selectedSize,
+         selectedNote: selectedNote,
          images: selectedImage ? [selectedImage, ...product.images.filter(i => i !== selectedImage)] : product.images 
       });
       navigate("/checkout");
@@ -247,9 +252,17 @@ const ProductDetails = () => {
                     <span className="text-xs font-bold uppercase tracking-[0.2em] text-muted-foreground text-gold">Olfactory Notes</span>
                     <div className="flex flex-wrap gap-2">
                       {product.notes.map((note, i) => (
-                        <span key={i} className="px-4 py-2 bg-white/50 backdrop-blur-sm rounded-xl text-xs font-medium text-foreground border border-border shadow-sm hover:border-gold/50 transition-colors">
+                        <button 
+                          key={i} 
+                          onClick={() => setSelectedNote(note)}
+                          className={`px-4 py-2 rounded-xl text-xs font-medium border shadow-sm transition-all duration-300 ${
+                            selectedNote === note
+                            ? 'bg-gold/10 text-gold border-gold shadow-gold/10'
+                            : 'bg-white/50 backdrop-blur-sm text-foreground border-border hover:border-gold/50'
+                          }`}
+                        >
                           {note}
-                        </span>
+                        </button>
                       ))}
                     </div>
                   </div>
@@ -284,7 +297,7 @@ const ProductDetails = () => {
                     variant="gold" 
                     size="xl" 
                     className="flex-1 h-14 shadow-xl shadow-gold/20 hover:scale-[1.02] transition-transform"
-                    onClick={() => addToCart({ ...product, price: selectedPrice, size: selectedSize, images: [selectedImage, ...product.images.filter(i => i !== selectedImage)] })}
+                    onClick={() => addToCart({ ...product, price: selectedPrice, size: selectedSize, selectedNote: selectedNote, images: [selectedImage, ...product.images.filter(i => i !== selectedImage)] })}
                   >
                     <ShoppingCart className="mr-3 h-5 w-5" />
                     ADD TO CART
@@ -305,7 +318,7 @@ const ProductDetails = () => {
                     variant="gold" 
                     size="xl" 
                     className="w-full h-14 shadow-xl shadow-gold/20"
-                    onClick={() => addToCart(product)}
+                    onClick={() => addToCart({ ...product, price: selectedPrice, size: selectedSize, selectedNote: selectedNote, images: [selectedImage, ...product.images.filter(i => i !== selectedImage)] })}
                   >
                     <ShoppingCart className="mr-3 h-5 w-5" />
                     ADD TO CART
@@ -362,7 +375,7 @@ const ProductDetails = () => {
               <Button 
                 variant="gold" 
                 className="flex-1 h-12 shadow-lg shadow-gold/20 font-bold uppercase tracking-widest text-[10px]"
-                onClick={() => addToCart(product)}
+                onClick={() => addToCart({ ...product, price: selectedPrice, size: selectedSize, selectedNote: selectedNote, images: [selectedImage, ...product.images.filter(i => i !== selectedImage)] })}
               >
                 Add to Cart
               </Button>
