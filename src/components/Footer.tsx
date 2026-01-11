@@ -118,7 +118,6 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="flex flex-col md:flex-row justify-between items-center gap-4 text-xs text-background/50">
           <p>© {currentYear} Puniora. All rights reserved.</p>
-          <p className="hover:text-gold transition-colors cursor-default">Designed by Helixtop</p>
         </div>
       </div>
     </footer>
